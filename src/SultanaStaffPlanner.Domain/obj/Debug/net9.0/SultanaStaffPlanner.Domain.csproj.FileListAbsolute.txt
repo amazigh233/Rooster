@@ -1,0 +1,11 @@
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/bin/Debug/net9.0/SultanaStaffPlanner.Domain.deps.json
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/bin/Debug/net9.0/SultanaStaffPlanner.Domain.dll
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/bin/Debug/net9.0/SultanaStaffPlanner.Domain.pdb
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/SultanaStaffPlanner.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/SultanaStaffPlanner.Domain.AssemblyInfoInputs.cache
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/SultanaStaffPlanner.Domain.AssemblyInfo.cs
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/SultanaStaffPlanner.Domain.csproj.CoreCompileInputs.cache
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/SultanaStaffPlanner.Domain.dll
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/refint/SultanaStaffPlanner.Domain.dll
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/SultanaStaffPlanner.Domain.pdb
+/Users/bilalzambib/Rooster/src/SultanaStaffPlanner.Domain/obj/Debug/net9.0/ref/SultanaStaffPlanner.Domain.dll

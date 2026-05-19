@@ -1,0 +1,29 @@
+FROM node:22-alpine AS web-build
+WORKDIR /web
+ARG VITE_API_BASE_URL=/api
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+COPY src/SultanaStaffPlanner.Web/package*.json ./
+RUN npm install
+COPY src/SultanaStaffPlanner.Web/ ./
+RUN npm run build
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS api-build
+WORKDIR /src
+
+COPY SultanaStaffPlanner.sln ./
+COPY src/SultanaStaffPlanner.Domain/SultanaStaffPlanner.Domain.csproj src/SultanaStaffPlanner.Domain/
+COPY src/SultanaStaffPlanner.Application/SultanaStaffPlanner.Application.csproj src/SultanaStaffPlanner.Application/
+COPY src/SultanaStaffPlanner.Infrastructure/SultanaStaffPlanner.Infrastructure.csproj src/SultanaStaffPlanner.Infrastructure/
+COPY src/SultanaStaffPlanner.Api/SultanaStaffPlanner.Api.csproj src/SultanaStaffPlanner.Api/
+RUN dotnet restore src/SultanaStaffPlanner.Api/SultanaStaffPlanner.Api.csproj
+
+COPY . .
+RUN dotnet publish src/SultanaStaffPlanner.Api/SultanaStaffPlanner.Api.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:10000
+COPY --from=api-build /app/publish .
+COPY --from=web-build /web/dist ./wwwroot
+EXPOSE 10000
+ENTRYPOINT ["dotnet", "SultanaStaffPlanner.Api.dll"]

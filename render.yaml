@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: sultana-staff-planner
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:10000
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: sultana-staff-db
+          property: connectionString
+      - key: Jwt__Issuer
+        value: SultanaStaffPlanner
+      - key: Jwt__Audience
+        value: SultanaStaffPlanner.Web
+      - key: Jwt__Secret
+        generateValue: true
+      - key: Cors__AllowedOrigins__0
+        value: https://sultana-staff-planner.onrender.com
+      - key: Database__ApplyMigrationsOnStartup
+        value: "true"
+
+databases:
+  - name: sultana-staff-db
+    plan: free
+    region: frankfurt
+    databaseName: sultana_staff_planner
+    user: sultana

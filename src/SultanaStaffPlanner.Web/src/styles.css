@@ -1,0 +1,678 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17202a;
+  background: #f5f7f8;
+  --green: #138a51;
+  --orange: #d97706;
+  --red: #c24136;
+  --blue: #2563b8;
+  --ink: #17202a;
+  --muted: #687582;
+  --line: #d9e0e6;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+  background: #111827;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.brand {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand span,
+.page-header span,
+.employee-card span,
+.shift-block small {
+  color: var(--muted);
+}
+
+.sidebar .brand span {
+  color: #cbd5e1;
+}
+
+.nav-list {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item {
+  color: #dbe4ee;
+  text-decoration: none;
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  background: #243044;
+  color: #fff;
+}
+
+.clock-shortcut {
+  min-height: 58px;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #1f6feb;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.clock-shortcut.active,
+.clock-shortcut:hover {
+  background: #2f7df4;
+  color: #fff;
+}
+
+.logout {
+  margin-top: auto;
+  background: transparent;
+}
+
+.content {
+  padding: 28px;
+  overflow-x: hidden;
+}
+
+.page {
+  display: grid;
+  gap: 22px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: 30px;
+}
+
+.filters,
+.inline-stats,
+.clock-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary {
+  background: #1f6feb;
+  color: #fff;
+  padding: 0 16px;
+}
+
+.secondary {
+  background: #e8eef6;
+  color: #18324f;
+  padding: 0 16px;
+}
+
+.danger {
+  background: #fee2df;
+  color: #a5322a;
+  padding: 0 16px;
+}
+
+.large {
+  min-height: 58px;
+  font-size: 17px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.metric,
+.employee-card,
+.shift-block,
+.clock-card,
+.modal,
+.login-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.metric {
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+  min-height: 130px;
+}
+
+.metric svg {
+  color: currentColor;
+}
+
+.metric strong {
+  font-size: 30px;
+}
+
+.green {
+  color: var(--green);
+}
+
+.orange {
+  color: var(--orange);
+}
+
+.red {
+  color: var(--red);
+}
+
+.blue {
+  color: var(--blue);
+}
+
+.section-band,
+.warning-list {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-heading span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.status-chart {
+  display: grid;
+  gap: 16px;
+}
+
+.chart-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) 1fr 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-row span {
+  font-weight: 700;
+}
+
+.chart-row strong {
+  text-align: right;
+}
+
+.chart-track {
+  height: 18px;
+  border-radius: 999px;
+  background: #e8eef6;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+}
+
+.employee-status-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.employee-status-list {
+  display: grid;
+  gap: 10px;
+}
+
+.employee-status-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto 90px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.employee-status-main {
+  display: grid;
+  gap: 4px;
+}
+
+.employee-status-main span {
+  color: var(--muted);
+}
+
+.employee-status-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.api-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.api-summary div {
+  display: grid;
+  gap: 4px;
+}
+
+.api-summary span {
+  color: var(--muted);
+}
+
+.api-status-list {
+  display: grid;
+  gap: 10px;
+}
+
+.api-status-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto minmax(90px, 140px);
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.api-status-row div {
+  display: grid;
+  gap: 4px;
+}
+
+.api-status-row span,
+.api-status-row small {
+  color: var(--muted);
+}
+
+.api-status-row small {
+  text-align: right;
+}
+
+.api-status-button {
+  min-width: 96px;
+  min-height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.api-status-button.ok {
+  background: #dcfce7;
+  color: var(--green);
+}
+
+.api-status-button.error {
+  background: #fee2df;
+  color: var(--red);
+}
+
+.api-status-button.checking {
+  background: #e8eef6;
+  color: var(--blue);
+}
+
+.toolbar-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.employee-grid,
+.clock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.employee-card {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.employee-card.inactive {
+  opacity: 0.55;
+}
+
+.pill {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 28px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 10px;
+  background: #edf4ff;
+  font-weight: 700;
+}
+
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding-left: 12px;
+}
+
+.input-with-icon input {
+  border: 0;
+}
+
+.schedule-table {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.day-column {
+  min-height: 420px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  background: #eef4fb;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.shift-block {
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+  border-left: 5px solid var(--blue);
+}
+
+.clock-card {
+  min-height: 150px;
+  padding: 18px;
+  display: grid;
+  justify-items: start;
+  text-align: left;
+  font-size: 18px;
+}
+
+.clock-card small {
+  font-weight: 800;
+}
+
+.clock-card em {
+  color: var(--red);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal {
+  width: min(760px, 100%);
+  padding: 22px;
+  display: grid;
+  gap: 18px;
+  position: relative;
+}
+
+.icon-button {
+  width: 44px;
+  padding: 0;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #eef2f7;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.data-table {
+  display: grid;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.table-row {
+  min-width: 860px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-row.header {
+  font-weight: 800;
+  background: #eef4fb;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #eef4f1;
+}
+
+.login-panel {
+  width: min(430px, 100%);
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-brand svg {
+  color: var(--red);
+}
+
+.login-panel label,
+.settings-grid label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    overflow-x: auto;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+
+  .schedule-table {
+    grid-template-columns: repeat(7, 180px);
+  }
+}
+
+@media (max-width: 560px) {
+  .content {
+    padding: 18px;
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clock-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .employee-status-row {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-status-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .api-status-row {
+    grid-template-columns: 1fr;
+  }
+
+  .api-status-row small {
+    text-align: left;
+  }
+
+  .chart-row {
+    grid-template-columns: 1fr 44px;
+  }
+
+  .chart-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
